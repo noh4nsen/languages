@@ -1,0 +1,65 @@
+{
+  "name": "Java 21 + PostgreSQL",
+  "dockerComposeFile": "compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "features": {
+    // Adds Maven, Spring CLI, and locks Java to Temurin 21
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "21",
+      "jdkDistro": "tem",
+      "installMaven": true,
+      "mavenVersion": "3.9",
+      "installGradle": false
+    },
+    // Docker CLI inside the container (useful for docker compose up at root)
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+      "moby": false
+    },
+    "ghcr.io/robbert229/devcontainer-features/postgresql-client:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack", // Java language support
+        "vmware.vscode-boot-dev-pack", // Spring Boot tools
+        "vscjava.vscode-spring-initializr", // generate projects in VS Code
+        "redhat.java", // Red Hat Java LSP
+        "vscjava.vscode-java-debug", // debugger
+        "mtxr.sqltools", // SQL client
+        "mtxr.sqltools-driver-pg", // PostgreSQL driver for SQLTools
+        "humao.rest-client" // REST Client for testing APIs
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "[java]": {
+          "editor.defaultFormatter": "redhat.java"
+        },
+        "sqltools.connections": [
+          {
+            "name": "spring_crud (dev)",
+            "driver": "PostgreSQL",
+            "server": "localhost",
+            "port": 5432,
+            "database": "spring_crud",
+            "username": "postgres",
+            "password": "postgres"
+          }
+        ]
+      }
+    }
+  },
+  // Forward app and DB ports to your host
+  "forwardPorts": [
+    8080,
+    5432
+  ],
+  "portsAttributes": {
+    "8080": {
+      "label": "Spring Boot API"
+    },
+    "5432": {
+      "label": "PostgreSQL"
+    }
+  }
+}

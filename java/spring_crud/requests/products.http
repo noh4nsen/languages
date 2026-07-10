@@ -1,0 +1,41 @@
+@baseUrl = http://localhost:8080/api/v1
+
+### Create Product
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+    "name": "GPU NVIDIA RTX 4090",
+    "price": 500.73
+}
+
+### Get All Products
+GET {{baseUrl}}/products
+
+### Get Product by ID
+GET {{baseUrl}}/products/8
+
+### Update Product
+PUT {{baseUrl}}/products/1
+Content-Type: application/json
+
+{
+    "name": "Widget Pro",
+    "price": 19.99
+}
+
+### Delete Product
+DELETE {{baseUrl}}/products/1
+
+
+### Search Products by Name
+GET {{baseUrl}}/products/search?name=GPU NVIDIA RTX 4090
+
+### Search Products by Price
+GET {{baseUrl}}/products/search/price?price=20
+
+### Search Expensive Products
+GET {{baseUrl}}/products/search/expensive?minPrice=10
+
+### Apply Price Increase
+PUT {{baseUrl}}/products/price-increase?factor=1.1&threshold=10
